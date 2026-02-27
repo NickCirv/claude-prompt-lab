@@ -1,0 +1,37 @@
+{
+  "name": "claude-prompt-lab",
+  "version": "0.1.0",
+  "description": "A/B test prompts against your codebase using Claude Code",
+  "type": "module",
+  "bin": {
+    "claude-prompt-lab": "./bin/lab.js"
+  },
+  "main": "./src/index.js",
+  "files": [
+    "bin/",
+    "src/",
+    "banner.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test src/**/*.test.js"
+  },
+  "keywords": [
+    "claude",
+    "anthropic",
+    "prompt-engineering",
+    "testing",
+    "ai",
+    "llm"
+  ],
+  "author": "NickCirv",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0"
+  }
+}
