@@ -1,51 +1,68 @@
-<div align="center">
+![Nicholas Ashkar — claude-prompt-lab](assets/nicholas-ashkar/banner.png)
 
 # claude-prompt-lab
 
-**A/B test CLAUDE.md instruction styles against your real codebase — measure which prompt actually produces better code.**
+Runs prompt variants against copied project directories and compares their resulting changes.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-0B0A09?style=flat-square&logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![Node >=18](https://img.shields.io/badge/node-%3E%3D18-0B0A09?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org)
 
-</div>
 
-## Install
 
-```bash
-npx github:NickCirv/claude-prompt-lab init
-```
 
-Requires the [`claude` CLI](https://claude.ai/code) to be installed and authenticated.
 
-## Usage
+<a id="usage"></a>
 
-```bash
-# 1. Scaffold .prompt-lab/ with built-in variants
-npx github:NickCirv/claude-prompt-lab init
+<a id="1-scaffold-prompt-lab-with-built-in-variants"></a>
 
-# 2. Run a task across 3 prompt variants
-npx github:NickCirv/claude-prompt-lab test "refactor the auth module to use async/await" --variants 3
+<a id="2-run-a-task-across-3-prompt-variants"></a>
 
-# 3. Compare results side-by-side
-npx github:NickCirv/claude-prompt-lab compare
+<a id="3-compare-results-side-by-side"></a>
 
-# 4. Generate a markdown report
-npx github:NickCirv/claude-prompt-lab report
-```
-
-| Flag | Description |
-|------|-------------|
-| `--variants <n>` | Number of variants to test (default: 3) |
-| `--project <path>` | Project directory to test against (default: `.`) |
-| `--verbose` | Show per-variant progress |
-| `--output <path>` | Report output path (default: `.prompt-lab/report.md`) |
+<a id="4-generate-a-markdown-report"></a>
 
 ## What it does
 
-Runs the same task in isolated temp directories, each with a different CLAUDE.md, then scores each variant on exit code, speed, files changed, and token usage. Five built-in styles ship out of the box — `minimal`, `structured`, `persona`, `terse`, and `chain_of_thought` — and you can drop any `.md` file into `.prompt-lab/variants/` to add your own.
+- Variant definitions.
+- Isolated project copies.
+- Change/token observations.
+- Comparison and Markdown reports.
 
-Results land in `.prompt-lab/experiments/<timestamp>/` with full diffs, metrics JSON, and stdout capture per variant.
 
----
+<a id="install"></a>
 
-<sub>Requires chalk · commander · Node >=18 · MIT · by <a href="https://github.com/NickCirv">NickCirv</a></sub>
+## Quickstart
+
+Prerequisites: Node.js `>=20` and npm. The checkout below pins the source used for this documentation.
+
+```sh
+git clone https://github.com/NickCirv/claude-prompt-lab.git
+cd claude-prompt-lab
+git checkout 84047f31828a361c04e8fc740d70b0e3a4b986d9
+npm install
+node bin/lab.js list
+```
+
+**Expected behavior (illustrative, not captured):** Lists saved experiments; no model call is needed to list existing results.
+
+Examples are source-inspected, **not runtime-tested**. See the research record for verification gaps.
+
+## Boundaries and data
+
+Experiments invoke Claude and can consume model usage. The comparison score is a heuristic, not a controlled benchmark; copied projects may still contain sensitive data. Inspect copies and prompts before running.
+
+## Development
+
+The manifest defines `npm test` as:
+
+```sh
+node --test
+```
+
+The captured suite is a smoke check, not end-to-end behavior coverage. Examples include “entry is valid JavaScript”. Tests were not run for this documentation revision.
+
+See [implementation and command reference](docs/REFERENCE.md) for the package scripts and inspected interfaces, and [research record](docs/RESEARCH.md) for the pinned source, document decisions and unresolved checks.
+
+## License and contact
+
+See [LICENSE](LICENSE) for the original terms and attribution. Legal text is unchanged.
+
+[Nicholas Ashkar](https://nicholashkar.com/) · [Discuss a project](https://nicholashkar.com/#oxblood-contact)
